@@ -1,5 +1,3 @@
-#Home
-
 AutoConfig is an automagical, convention based, customisable, extensible library for mapping configuration files to POCO C# objects/interfaces with the absolute minimum of code. 
 
 AutoConfig will handle nearly all requirements by convention out of the box, including mapping Enums, Enumerables, Lists, Arrays, Dictionarys, and arbitrarily complex nested types.
@@ -27,7 +25,8 @@ Add a custom configuration section in app.config / web.config. The section and e
 <configuration>
 
   <configSections>
-    <section name="exampleConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="exampleConfiguration" 
+             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
 
   <exampleConfiguration>
