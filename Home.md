@@ -5,6 +5,7 @@ AutoConfig will handle nearly all requirements by convention out of the box, map
 Additionally, AutoConfig is fully customisable without the use of Attributes, ensuring your configuration POCOs remain completely uncoupled from the mapping library.
 
 ## Installation
+via NuGet
 ```csharp
 Install-Package Nerdle.AutoConfig
 ```
