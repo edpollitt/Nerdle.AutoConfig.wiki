@@ -1,4 +1,4 @@
-AutoConfig is an automagical, convention based, customisable, extensible library for mapping configuration files to POCO C# objects/interfaces with the absolute minimum of code. 
+AutoConfig is an automagical, convention-based, customisable, extensible library for mapping configuration files to POCO C# objects/interfaces with the absolute minimum of code. 
 
 AutoConfig will handle nearly all requirements by convention out of the box, mapping simple types, strings, enums, nullables, enumerables, collections, lists, arrays, dictionarys, and arbitrarily complex nested types.
 
