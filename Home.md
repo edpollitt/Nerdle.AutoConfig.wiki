@@ -38,7 +38,7 @@ Add a custom configuration section in app.config / web.config. The section and e
 
 </configuration>
 ```
-AutoConfig can map your configuration to either a concrete class or an interface. When requesting an interface mapping, an interface implementation will be generated and emitted in to the assembly by the library at runtime. 
+AutoConfig can map your configuration to either a concrete class or an interface. When requesting an interface mapping, an interface implementation will be generated and emitted to the assembly by the library at runtime. 
 
 ```csharp
 [Test]
