@@ -46,7 +46,7 @@ public void MappingTheExampleConfiguration()
 {
     var exampleConfiguration = AutoConfig.Map<IExampleConguration>();
 
-    exampleConfiguration.Should().BeOfType<IExampleConfiguration>();
+    exampleConfiguration.Should().BeAssignableTo<IExampleConfiguration>();
 
     exampleConfiguration.Foo.Should().Be("hello");
     exampleConfiguration.Bar.Should().Be(new DateTime(1969, 7, 21));
