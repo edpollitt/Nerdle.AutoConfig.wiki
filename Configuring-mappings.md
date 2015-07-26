@@ -5,7 +5,7 @@ AutoConfig.WhenMapping<IExampleConfiguration>(
                // override the default camelCasing
                mapping.UseMatchingCase();
                     
-               // map property from config element/attribute named 'foofoo'
+               // map property 'Foo' from config element/attribute named 'foofoo'
                mapping.Map(x => x.Foo).From("foofoo");
                     
                // mark property as optional, no exception will be thrown if
