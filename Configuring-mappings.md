@@ -89,8 +89,9 @@ class CommaSeparatedListMapper : IMapper
 
             return list;
         }
+
         throw new InvalidOperationException(
-                     "Cannot convert string to type " + enumerableType);
+                  "Cannot convert string to type " + enumerableType);
     }
 }
 ```
@@ -107,11 +108,11 @@ public interface ICustomMapperExample
 public void Using_a_custom_mapper()
 {
     AutoConfig.WhenMapping<ICustomMapperExample>(
-        mapper =>
+        mapping =>
         {
-            mapper.Map(x => x.Foo).Using<CommaSeparatedListMapper>();
-            mapper.Map(x => x.Bar).Using<CommaSeparatedListMapper>();
-            mapper.Map(x => x.Baz).Using<CommaSeparatedListMapper>();
+            mapping.Map(x => x.Foo).Using<CommaSeparatedListMapper>();
+            mapping.Map(x => x.Bar).Using<CommaSeparatedListMapper>();
+            mapping.Map(x => x.Baz).Using<CommaSeparatedListMapper>();
         });
 
     var result = AutoConfig.Map<ICustomMapperExample>();
