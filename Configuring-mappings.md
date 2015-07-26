@@ -10,7 +10,7 @@ AutoConfig.WhenMapping<IExampleConfiguration>(
                     
                // mark property as optional, no exception will be thrown if
                // the element/attribute is missing
-                    mapping.Map(x => x.Bar).Optional();
+               mapping.Map(x => x.Bar).Optional();
                     
                // specify a default value when the element/attribute is missing
                mapping.Map(x => x.Baz).OptionalWithDefault("baz");
@@ -22,7 +22,7 @@ AutoConfig.WhenMapping<IExampleConfiguration>(
                // custom mapper doesn't implement a parameterless constructor
                mapping.Map(x => x.Quux).Using(myCustomMapperInstance);
              
-               // it's a fluent interface, chain everything together
+               // chaining everything together, it's a fluent interface
                mapping.Map(x => x.Corge)
                       .From("wherever")
                       .Using<MyCustomMapper>()
