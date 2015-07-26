@@ -1,4 +1,4 @@
-```c#
+```csharp
 AutoConfig.WhenMapping<IExampleConfiguration>(
            mapping =>
            {
@@ -33,7 +33,7 @@ AutoConfig.WhenMapping<IExampleConfiguration>(
 ## Custom Mappers
 
 A custom mapper can be specified by implementing the IMapper interface.
-```c#
+```csharp
 public interface IMapper
 {
     object Map(XElement element, Type type);
@@ -56,7 +56,7 @@ For example, imagine we wanted to map values from comma delimited strings:
 
 We could create a custom mapper such as
 
-```c#
+```csharp
 class CommaSeparatedListMapper : IMapper
 {
     public object Map(XElement element, Type type)
@@ -89,7 +89,7 @@ class CommaSeparatedListMapper : IMapper
 }
 ```
 
-```c#
+```csharp
 public interface ICustomMapperExample
 {
     IEnumerable<int> Foo { get; }
