@@ -56,8 +56,8 @@ public void MappingTheExampleConfiguration()
 The `Map` method optionally takes a section name. This can be used when mapping multiple instances of the same configuration class.
 
 ```csharp
-var primary = AutoConfig.Map<IMyServiceConguration>("primaryServiceConfiguration");
-var secondary = AutoConfig.Map<IMyServiceConguration>("secondaryServiceConfiguration");
+var primary = AutoConfig.Map<IMyServiceConguration>("primaryService");
+var secondary = AutoConfig.Map<IMyServiceConguration>("secondaryService");
 ```
 
 ##Dependency injection
