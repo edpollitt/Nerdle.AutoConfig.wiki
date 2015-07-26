@@ -50,3 +50,12 @@ public void MappingTheExampleConfiguration()
     result.Baz.Should().Be(DayOfWeek.Monday);
 }
 ```
+
+Dependency injection
+
+If using a DI framework, the recommended pattern is to register your configuration interface to a singleton instance. Example, using Ninject:
+
+```csharp
+var config = AutoConfig.Map<IMyConfig>();
+kernel.Bind<IMyConfig>().ToConstant(myConfig);
+```
