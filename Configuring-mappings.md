@@ -1,33 +1,33 @@
 ```csharp
 AutoConfig.WhenMapping<IExampleConfiguration>(
-           mapping =>
-           {
-               // override the default camelCasing
-               mapping.UseMatchingCase();
+       mapping =>
+       {
+           // override the default camelCasing
+           mapping.UseMatchingCase();
                     
-               // map property 'Foo' from config element/attribute named 'foofoo'
-               mapping.Map(x => x.Foo).From("foofoo");
+           // map property 'Foo' from config element/attribute named 'foofoo'
+           mapping.Map(x => x.Foo).From("foofoo");
                     
-               // mark property as optional, no exception will be thrown if
-               // the element/attribute is missing
-               mapping.Map(x => x.Bar).Optional();
+           // mark property 'Bar' as optional, no exception will be thrown if
+           // the element/attribute is missing
+           mapping.Map(x => x.Bar).Optional();
                     
-               // specify a default value when the element/attribute is missing
-               mapping.Map(x => x.Baz).OptionalWithDefault("baz");
+           // specify a default value when the element/attribute is missing
+           mapping.Map(x => x.Baz).OptionalWithDefault("baz");
 
-               // register a custom mapper
-               mapping.Map(x => x.Qux).Using<MyCustomMapper>();
+           // register a custom mapper
+           mapping.Map(x => x.Qux).Using<MyCustomMapper>();
              
-               // register a custom mapper instance - use this overload if your 
-               // custom mapper doesn't implement a parameterless constructor
-               mapping.Map(x => x.Quux).Using(myCustomMapperInstance);
+           // register a custom mapper instance - use this overload if your 
+           // custom mapper doesn't implement a parameterless constructor
+           mapping.Map(x => x.Quux).Using(myCustomMapperInstance);
              
-               // chaining everything together, it's a fluent interface
-               mapping.Map(x => x.Corge)
-                      .From("wherever")
-                      .Using<MyCustomMapper>()
-                      .OptionalWithDefault(DateTime.Now);
-           });
+           // chaining everything together, it's a fluent interface
+           mapping.Map(x => x.Corge)
+                  .From("wherever")
+                  .Using<MyCustomMapper>()
+                  .OptionalWithDefault(DateTime.Now);
+       });
 ```
 
 ## Custom Mappers
@@ -44,7 +44,8 @@ For example, imagine we wanted to map values from comma delimited strings:
 ```xml
 <configuration>
   <configSections>
-    <section name="customMapperExample" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="customMapperExample" 
+             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
   <customMapperExample>
     <foo>1,2,3,4,5</foo>
@@ -65,7 +66,8 @@ class CommaSeparatedListMapper : IMapper
                 type.GetGenericTypeDefinition() == typeof(IEnumerable<>);
 
         if (!isEnumerable)
-            throw new InvalidOperationException("Expected an IEnumerable<> but got " + type);
+            throw new InvalidOperationException(
+                      "Expected an IEnumerable<> but got " + type);
 
         var enumerableType = type.GetGenericArguments().First();
 
@@ -73,18 +75,22 @@ class CommaSeparatedListMapper : IMapper
 
         if (converter.CanConvertFrom(typeof(string)))
         {
-            var values = element.Value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+            var values = element.Value.Split(new[] { ',' }, 
+                             StringSplitOptions.RemoveEmptyEntries)
                 .Select(value => converter.ConvertFromString(value))
                 .ToList();
 
-            var list = Activator.CreateInstance(typeof(List<>).MakeGenericType(enumerableType));
+            var list = Activator.CreateInstance(typeof(List<>)
+                                .MakeGenericType(enumerableType));
+            
             var listAdd = list.GetType().GetMethod("Add");
 
             values.ForEach(value => listAdd.Invoke(list, new[] { value }));
 
             return list;
         }
-        throw new InvalidOperationException("Cannot convert string to type " + enumerableType);
+        throw new InvalidOperationException(
+                     "Cannot convert string to type " + enumerableType);
     }
 }
 ```
