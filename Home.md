@@ -51,7 +51,16 @@ public void MappingTheExampleConfiguration()
 }
 ```
 
-Dependency injection
+##Section names
+
+The `Map` method optionally takes a section name. This can be used when mapping multiple instances of the same configuration class.
+
+```csharp
+var primary = AutoConfig.Map<IMyServiceConguration>("primaryServiceConfiguration");
+var secondary = AutoConfig.Map<IMyServiceConguration>("secondaryServiceConfiguration");
+```
+
+##Dependency injection
 
 If using a DI framework, the recommended pattern is to register your configuration interface to a singleton instance. Example, using Ninject:
 
