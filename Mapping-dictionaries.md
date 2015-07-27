@@ -14,7 +14,7 @@ Dictionaries are configured using a collection of key/value pairs
     </frenchWords>
   </dictionaryConfiguration>
 </configuration>
-```xml 
+```
 
 ```csharp
 public interface IDictionaryConfiguration
