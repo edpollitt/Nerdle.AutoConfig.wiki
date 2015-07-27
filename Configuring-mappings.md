@@ -103,7 +103,9 @@ public interface ICustomMapperExample
     IEnumerable<string> Bar { get; }
     IEnumerable<DayOfWeek> Baz { get; }
 }
+```
 
+```csharp
 [Test]
 public void Using_a_custom_mapper()
 {
