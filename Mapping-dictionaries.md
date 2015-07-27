@@ -35,7 +35,7 @@ public void Mapping_dictionaries()
 }
 ```
 
-Elements can be used if the dictionary contains complex types
+Elements can be used instead of attributes if the dictionary contains complex types
 
 ```xml
 <configuration>
@@ -61,7 +61,7 @@ Elements can be used if the dictionary contains complex types
     </endpoints>
   </complexDictionaryConfiguration>
 </configuration>
-```xml
+```
 
 ```csharp
 public interface IComplexDictionaryConfiguration
