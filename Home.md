@@ -60,9 +60,17 @@ var primary = AutoConfig.Map<IMyServiceConguration>("primaryService");
 var secondary = AutoConfig.Map<IMyServiceConguration>("secondaryService");
 ```
 
+##Mapping from attributes
+
+AutoConfig can map from attributes (for simple types and strings), elements, or a mixture of both.
+
+```xml
+ <exampleConfiguration foo="hello" bar="21" baz="Monday" />
+```
+
 ##Dependency injection
 
-If using a DI framework, the recommended pattern is to register your configuration interface to a singleton instance. Example, using Ninject:
+If using a DI framework, the recommended pattern is to register your configuration interface to a constant (i.e. singleton) instance. Example, using Ninject:
 
 ```csharp
 var config = AutoConfig.Map<IMyConfig>();
