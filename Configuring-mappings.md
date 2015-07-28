@@ -62,12 +62,10 @@ class CommaSeparatedListMapper : IMapper
 {
     public object Map(XElement element, Type type)
     {
-        var isEnumerable = type.IsGenericType &&
-                type.GetGenericTypeDefinition() == typeof(IEnumerable<>);
+        var isEnumerable = type.IsGenericType && type.GetGenericTypeDefinition() == typeof(IEnumerable<>);
 
         if (!isEnumerable)
-            throw new InvalidOperationException(
-                      "Expected an IEnumerable<> but got " + type);
+            throw new InvalidOperationException("Expected an IEnumerable<> but got " + type);
 
         var enumerableType = type.GetGenericArguments().First();
 
@@ -75,23 +73,17 @@ class CommaSeparatedListMapper : IMapper
 
         if (converter.CanConvertFrom(typeof(string)))
         {
-            var values = element.Value.Split(new[] { ',' }, 
-                             StringSplitOptions.RemoveEmptyEntries)
+            var values = element.Value.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(value => converter.ConvertFromString(value))
                 .ToList();
 
-            var list = Activator.CreateInstance(typeof(List<>)
-                                .MakeGenericType(enumerableType));
-            
+            var list = Activator.CreateInstance(typeof(List<>).MakeGenericType(enumerableType));
             var listAdd = list.GetType().GetMethod("Add");
-
             values.ForEach(value => listAdd.Invoke(list, new[] { value }));
-
             return list;
         }
 
-        throw new InvalidOperationException(
-                  "Cannot convert string to type " + enumerableType);
+        throw new InvalidOperationException("Cannot convert string to type " + enumerableType);
     }
 }
 ```
