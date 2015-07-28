@@ -1,3 +1,5 @@
+Mapping enumerables, lists, collections, arrays
+
 ```xml
 <configuration>
   <configSections>
@@ -17,6 +19,11 @@
     </colors>
     <unicorns>
     </unicorns>
+    <eggs>
+      <style>fried</style>
+      <style>scrambled</style>
+      <style>poached</style>
+    </eggs>    
   </collectionsConfiguration>
 </configuration>
 ```
@@ -27,6 +34,7 @@ public interface ICollectionsConfiguration
     IEnumerable<long> Primes { get; }
     IList<ConsoleColor> Colors { get; }
     ICollection<string> Unicorns { get; }
+    string[] Eggs { get; }
 }
 ```
 
@@ -41,10 +49,12 @@ public void Mapping_collections()
     config.Colors.Should().HaveCount(2);
     config.Colors.Should().ContainInOrder(ConsoleColor.Red, ConsoleColor.G
     config.Unicorns.Should().BeEmpty();
+    config.Eggs.Should().HaveCount(3);
+    config.Eggs.Should().ContainInOrder("fried", "scrambled", "poached");
 }
 ```
 
-###Mapping nested collections
+Mapping nested collections
 
 ```xml
 <configuration>
@@ -84,40 +94,5 @@ public void Mapping_nested_collections()
     config.Numbers.Should().HaveCount(2);
     config.Numbers.First().Should().ContainInOrder(1, 3, 5);
     config.Numbers.Last().Should().ContainInOrder(2, 4);
-}
-```
-
-###Mapping arrays
-```xml
-<configuration>
-  <configSections>
-    <section name="arrayConfiguration" 
-             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
-  </configSections>
-  <arrayConfiguration>
-    <eggs>
-      <style>fried</style>
-      <style>scrambled</style>
-      <style>poached</style>
-    </eggs>    
-  </arrayConfiguration>
-</configuration>
-```
-
-```csharp
-public interface IArrayConfiguration
-{
-    string[] Eggs { get; }
-}
-```
-
-```csharp
-[Test]
-public void Mapping_arrays()
-{
-    var config = AutoConfig.Map<IArrayConfiguration>();
-    config.Should().NotBeNull();
-    config.Eggs.Should().HaveCount(3);
-    config.Eggs.Should().ContainInOrder("fried", "scrambled", "poached");
 }
 ```
