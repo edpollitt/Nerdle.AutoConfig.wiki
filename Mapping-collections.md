@@ -1,4 +1,4 @@
-Mapping enumerables, lists, collections, arrays
+Mapping enumerables, lists, collections, arrays...
 
 ```xml
 <configuration>
