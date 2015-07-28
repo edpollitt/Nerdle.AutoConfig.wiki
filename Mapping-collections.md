@@ -1,4 +1,3 @@
-##Mapping collections
 ```xml
 <configuration>
   <configSections>
@@ -45,7 +44,7 @@ public void Mapping_collections()
 }
 ```
 
-##Mapping nested collections
+###Mapping nested collections
 
 ```xml
 <configuration>
@@ -88,7 +87,7 @@ public void Mapping_nested_collections()
 }
 ```
 
-##Mapping arrays
+###Mapping arrays
 ```xml
 <configuration>
   <configSections>
