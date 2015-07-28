@@ -1,10 +1,7 @@
 ```xml
 <configuration>
-
   <configSections>
     <section name="collectionsConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
-    <section name="nestedCollectionsConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
-    <section name="arrayConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
   
   <collectionsConfiguration>
@@ -21,29 +18,6 @@
     <unicorns>
     </unicorns>
   </collectionsConfiguration>
-
-  <nestedCollectionsConfiguration>
-    <numbers>
-      <odds>
-        <number>1</number>
-        <number>3</number>
-        <number>5</number>
-      </odds>
-      <evens>
-        <number>2</number>
-        <number>4</number>
-      </evens>
-    </numbers>
-  </nestedCollectionsConfiguration>
-
-  <arrayConfiguration>
-    <eggs>
-      <style>fried</style>
-      <style>scrambled</style>
-      <style>poached</style>
-    </eggs>    
-  </arrayConfiguration>
-  
 </configuration>
 ```
 
@@ -53,16 +27,6 @@ public interface ICollectionsConfiguration
     IEnumerable<long> Primes { get; }
     IList<ConsoleColor> Colors { get; }
     ICollection<string> Unicorns { get; }
-}
-
-public interface INestedCollectionsConfiguration
-{
-    IEnumerable<ICollection<int>> Numbers { get; }
-}
-
-public interface IArrayConfiguration
-{
-    string[] Eggs { get; }
 }
 ```
 
@@ -78,7 +42,39 @@ public void Mapping_collections()
     config.Colors.Should().ContainInOrder(ConsoleColor.Red, ConsoleColor.G
     config.Unicorns.Should().BeEmpty();
 }
+```
 
+##Mapping nested collections
+
+```xml
+<configuration>
+  <configSections>
+    <section name="nestedCollectionsConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+  </configSections>
+  <nestedCollectionsConfiguration>
+    <numbers>
+      <odds>
+        <number>1</number>
+        <number>3</number>
+        <number>5</number>
+      </odds>
+      <evens>
+        <number>2</number>
+        <number>4</number>
+      </evens>
+    </numbers>
+  </nestedCollectionsConfiguration>
+</configuration>
+```
+
+```csharp
+public interface INestedCollectionsConfiguration
+{
+    IEnumerable<ICollection<int>> Numbers { get; }
+}
+```
+
+```csharp
 [Test]
 public void Mapping_nested_collections()
 {
@@ -88,7 +84,32 @@ public void Mapping_nested_collections()
     config.Numbers.First().Should().ContainInOrder(1, 3, 5);
     config.Numbers.Last().Should().ContainInOrder(2, 4);
 }
+```
 
+##Mapping arrays
+```xml
+<configuration>
+  <configSections>
+    <section name="arrayConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+  </configSections>
+  <arrayConfiguration>
+    <eggs>
+      <style>fried</style>
+      <style>scrambled</style>
+      <style>poached</style>
+    </eggs>    
+  </arrayConfiguration>
+</configuration>
+```
+
+```csharp
+public interface IArrayConfiguration
+{
+    string[] Eggs { get; }
+}
+```
+
+```csharp
 [Test]
 public void Mapping_arrays()
 {
