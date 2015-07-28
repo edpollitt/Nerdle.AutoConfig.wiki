@@ -9,9 +9,9 @@ Mapping enumerables, lists, collections, arrays...
   <collectionsConfiguration>
     <primes>
       <prime>2</prime>
-      <Prime>3</Prime>
-      <Prime>5</Prime>
-      <Prime>7</Prime>
+      <prime>3</prime>
+      <prime>5</prime>
+      <prime>7</prime>
     </primes>
     <colors>
       <color>Red</color>
