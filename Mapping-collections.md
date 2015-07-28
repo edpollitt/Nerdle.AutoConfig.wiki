@@ -1,9 +1,10 @@
+##Mapping collections
 ```xml
 <configuration>
   <configSections>
-    <section name="collectionsConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="collectionsConfiguration" 
+             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
-  
   <collectionsConfiguration>
     <primes>
       <prime>2</prime>
@@ -49,7 +50,8 @@ public void Mapping_collections()
 ```xml
 <configuration>
   <configSections>
-    <section name="nestedCollectionsConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="nestedCollectionsConfiguration" 
+             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
   <nestedCollectionsConfiguration>
     <numbers>
@@ -90,7 +92,8 @@ public void Mapping_nested_collections()
 ```xml
 <configuration>
   <configSections>
-    <section name="arrayConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="arrayConfiguration" 
+             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
   <arrayConfiguration>
     <eggs>
