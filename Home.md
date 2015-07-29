@@ -70,7 +70,7 @@ AutoConfig can map from attributes (for simple types and strings), elements, or 
 
 ##Dependency injection
 
-If using a DI framework, the recommended pattern is to register your configuration interface to a constant (i.e. singleton) instance. Example, using Ninject:
+AutoConfig does not cache generated objects. When using a DI framework, the recommended pattern is to register your configuration interface to a constant (i.e. singleton) instance. Example, using Ninject:
 
 ```csharp
 var config = AutoConfig.Map<IMyConfig>();
