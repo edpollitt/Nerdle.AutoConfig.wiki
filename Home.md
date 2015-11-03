@@ -78,5 +78,5 @@ Bind<IMyConfig>().ToConstant(AutoConfig.Map<IMyConfig>());
 
 Or, referencing [Nerdle.AutoConfig.Ninject](https://www.nuget.org/packages/Nerdle.AutoConfig.Ninject)
 ```csharp
-Bind<IMyConfigurationObject>().ToConfig().InSingletonScope();
+Bind<IMyConfig>().ToConfig().InSingletonScope();
 ```
