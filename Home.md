@@ -73,10 +73,10 @@ AutoConfig can map from attributes (for simple types and strings), elements, or 
 AutoConfig does not cache generated config objects. When using a DI framework, the recommended pattern is to register your configuration interface to a constant (i.e. singleton) instance. Example, using Ninject:
 
 ```csharp
-Bind<IMyConfig>().ToConstant(AutoConfig.Map<IMyConfig>());
+Bind<IExampleConfiguration>().ToConstant(AutoConfig.Map<IExampleConfiguration>());
 ```
 
 Or, referencing [Nerdle.AutoConfig.Ninject](https://www.nuget.org/packages/Nerdle.AutoConfig.Ninject)
 ```csharp
-Bind<IMyConfig>().ToConfig().InSingletonScope();
+Bind<IExampleConfiguration>().ToConfig().InSingletonScope();
 ```
