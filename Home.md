@@ -53,6 +53,18 @@ public void MappingTheExampleConfiguration()
 
 ##Section names
 
+AutoConfig will try to match the requested type to a config section using convention-based name resolution.
+
+E.g. 
+
+| type name(s)                        | can be mapped to section name(s) |
+|-------------------------------------|----------------------------------|
+| Foo, IFoo                           | foo                              |
+| FooConfiguration, IFooConfiguration | foo, fooConfiguration            |
+| FooConfiguration, IFooConfiguration | foo, fooConfig                   |
+
+The default casing is camelCase, this can be overridden.
+
 The `Map` method optionally takes a section name. This can be used when mapping multiple instances of the same configuration class.
 
 ```csharp
