@@ -61,11 +61,11 @@ E.g.
 |-------------------------------------|----------------------------------|
 | Foo, IFoo                           | foo                              |
 | FooConfiguration, IFooConfiguration | foo, fooConfiguration            |
-| FooConfiguration, IFooConfiguration | foo, fooConfig                   |
+| FooConfig, IFooConfig               | foo, fooConfig                   |
 
-The default casing is camelCase, this can be overridden.
+By default, camelCasing is used, though [this can be overridden](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Casing) if required.
 
-The `Map` method optionally takes a section name. This can be used when mapping multiple instances of the same configuration class.
+The `Map` method optionally takes a section name. This is useful when mapping multiple instances of the same configuration class.
 
 ```csharp
 var primary = AutoConfig.Map<IMyServiceConguration>("primaryService");
