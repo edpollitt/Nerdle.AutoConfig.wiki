@@ -21,7 +21,8 @@ public interface IExampleConfiguration
     DayOfWeek Baz { get; }
 }
 ```
-Add a custom configuration section in app.config / web.config. The section and element names should match your configuration object in camelCase (this can be overridden if required).
+Add a custom configuration section in app.config / web.config. In the simplest use, [section names](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Section-names) and element names will be inferred from the requested type by convention. 
+
 ```xml
 <configuration>
   <configSections>
@@ -49,27 +50,6 @@ public void MappingTheExampleConfiguration()
     result.Bar.Should().Be(new DateTime(1969, 7, 21));
     result.Baz.Should().Be(DayOfWeek.Monday);
 }
-```
-
-##Section names
-
-AutoConfig will try to match the requested type to a config section using convention-based name resolution.
-
-E.g. 
-
-| type name(s)                        | can be mapped from section name(s) |
-|-------------------------------------|----------------------------------|
-| Foo, IFoo                           | foo                              |
-| FooConfiguration, IFooConfiguration | foo, fooConfiguration            |
-| FooConfig, IFooConfig               | foo, fooConfig                   |
-
-By default, camelCasing is used, though [this can be overridden](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Casing) if required.
-
-The `Map` method optionally takes a section name. This is useful when mapping multiple instances of the same configuration class.
-
-```csharp
-var primary = AutoConfig.Map<IMyServiceConguration>("primaryService");
-var secondary = AutoConfig.Map<IMyServiceConguration>("secondaryService");
 ```
 
 ##Mapping from attributes
