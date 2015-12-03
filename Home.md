@@ -59,16 +59,3 @@ AutoConfig can map from attributes (for simple types and strings), elements, or 
 ```xml
  <exampleConfiguration foo="hello" bar="21 July 1969" baz="Monday" />
 ```
-
-##Dependency injection
-
-AutoConfig does not cache generated config objects. When using a DI framework, the recommended pattern is to register your configuration interface to a constant (i.e. singleton) instance. Example, using Ninject:
-
-```csharp
-Bind<IExampleConfiguration>().ToConstant(AutoConfig.Map<IExampleConfiguration>());
-```
-
-Or, referencing [Nerdle.AutoConfig.Ninject](https://www.nuget.org/packages/Nerdle.AutoConfig.Ninject)
-```csharp
-Bind<IExampleConfiguration>().ToConfig().InSingletonScope();
-```
