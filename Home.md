@@ -57,7 +57,7 @@ AutoConfig will try to match the requested type to a config section using conven
 
 E.g. 
 
-| type name(s)                        | can be mapped to section name(s) |
+| type name(s)                        | can be mapped from section name(s) |
 |-------------------------------------|----------------------------------|
 | Foo, IFoo                           | foo                              |
 | FooConfiguration, IFooConfiguration | foo, fooConfiguration            |
