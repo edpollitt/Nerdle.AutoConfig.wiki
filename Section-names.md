@@ -10,7 +10,7 @@ E.g.
 
 By default, camelCasing is used, though [this can be overridden](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Casing) if required.
 
-The `Map` method optionally takes a section name. This is useful when mapping multiple instances of the same configuration class.
+The `Map` method optionally takes an explicit section name. This is useful when mapping multiple instances of the same configuration class.
 
 ```csharp
 var primary = AutoConfig.Map<IMyServiceConguration>("primaryService");
