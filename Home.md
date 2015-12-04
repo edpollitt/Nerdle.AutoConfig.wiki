@@ -26,8 +26,7 @@ Add a custom configuration section in app.config / web.config. In the simplest u
 ```xml
 <configuration>
   <configSections>
-    <section name="exampleConfiguration" 
-             type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+    <section name="exampleConfiguration" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
   </configSections>
   <exampleConfiguration>
     <foo>hello</foo>
