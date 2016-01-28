@@ -21,7 +21,7 @@ public interface IExampleConfiguration
     DayOfWeek Baz { get; }
 }
 ```
-Add a custom configuration section in app.config / web.config. In the simplest use, section names and element names will be [inferred from the requested type by convention](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Section-names). 
+Add a custom configuration section in app.config / web.config. By default, section names and element names will be [inferred from the requested type by convention](https://github.com/edpollitt/Nerdle.AutoConfig/wiki/Section-names). 
 
 ```xml
 <configuration>
