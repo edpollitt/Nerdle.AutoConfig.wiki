@@ -111,8 +111,8 @@ public void Using_a_custom_mapper()
 
     var result = AutoConfig.Map<ICustomMapperExample>();
 
-    result .Foo.Should().Equal(1, 2, 3, 4, 5);
-    result .Bar.Should().Equal("one", "two", "three");
-    result .Baz.Should().Equal(DayOfWeek.Monday, DayOfWeek.Tuesday);
+    result.Foo.Should().Equal(1, 2, 3, 4, 5);
+    result.Bar.Should().Equal("one", "two", "three");
+    result.Baz.Should().Equal(DayOfWeek.Monday, DayOfWeek.Tuesday);
 }
 ```
