@@ -41,7 +41,7 @@ AutoConfig can map your configuration to either a concrete class or an interface
 [Test]
 public void MappingTheExampleConfiguration()
 {
-    var result = AutoConfig.Map<IExampleConguration>();
+    var result = AutoConfig.Map<IExampleConfiguration>();
 
     result.Should().BeAssignableTo<IExampleConfiguration>();
 
