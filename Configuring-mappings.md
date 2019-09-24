@@ -1,3 +1,43 @@
+## Simple default value configuration with attributes (since version x.x.x)
+
+Adding the `DefaultValue` attribue automatically makes the property optional.
+
+```csharp
+using System.ComponentModel;
+
+public interface IMyServiceConfiguration
+{
+    string Endpoint { get; }
+
+    [DefaultValue(443)]
+    int Port { get; }
+
+    [DefaultValue(true)]
+    bool UseSSL { get; }
+}
+```
+
+```xml
+<configuration>
+  
+  <configSections>
+    <section name="myService" type="Nerdle.AutoConfig.Section, Nerdle.AutoConfig" />
+  </configSections>
+  
+  <myService endpoint="https://localhost" port="8443" />
+
+</configuration>
+```
+
+```csharp
+var configuration = AutoConfig.Map<IMyServiceConfiguration>(configFilePath: ConfigFilePath);
+Assert.AreEqual(configuration.Endpoint, "https://localhost");
+Assert.AreEqual(configuration.Port, 8443); // default value overridden in configuration file
+Assert.AreEqual(configuration.UseSSL, true); // from default value attribute
+```
+
+## More complex configuration with fluent API
+
 ```csharp
 AutoConfig.WhenMapping<IExampleConfiguration>(
        mapping =>
