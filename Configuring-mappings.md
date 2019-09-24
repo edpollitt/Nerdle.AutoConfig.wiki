@@ -4,6 +4,8 @@
 
 Adding the `DefaultValue` attribue automatically makes the property optional.
 
+Code:
+
 ```csharp
 using System.ComponentModel;
 
@@ -19,6 +21,8 @@ public interface IMyServiceConfiguration
 }
 ```
 
+Configuration:
+
 ```xml
 <configuration>
   
@@ -31,8 +35,10 @@ public interface IMyServiceConfiguration
 </configuration>
 ```
 
+Resulting configuration once mapped with default attributes:
+
 ```csharp
-var configuration = AutoConfig.Map<IMyServiceConfiguration>(configFilePath: ConfigFilePath);
+var configuration = AutoConfig.Map<IMyServiceConfiguration>();
 Assert.AreEqual(configuration.Endpoint, "https://localhost");
 Assert.AreEqual(configuration.Port, 8443); // default value overridden in configuration file
 Assert.AreEqual(configuration.UseSSL, true); // from default value attribute
