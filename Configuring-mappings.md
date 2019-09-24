@@ -1,4 +1,6 @@
-## Simple default value configuration with attributes (since version x.x.x)
+## Simple default value configuration with attributes
+
+**Note**: configuring default values with the `DefaultValue` attribute is available since version x.x.x
 
 Adding the `DefaultValue` attribue automatically makes the property optional.
 
