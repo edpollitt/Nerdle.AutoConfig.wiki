@@ -2,7 +2,7 @@
 
 **Note**: configuring default values with the `DefaultValue` attribute is available since version 1.4.0
 
-Adding the `DefaultValue` attribue automatically makes the property optional.
+Adding the `DefaultValue` attribute automatically makes the property optional in the configuration file.
 
 Code:
 
