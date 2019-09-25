@@ -80,7 +80,7 @@ AutoConfig.WhenMapping<IExampleConfiguration>(
 
 ## Custom Mappers
 
-A custom mapper can be specified by implementing the IMapper interface.
+A custom mapper can be specified by implementing the `IMapper` interface.
 ```csharp
 public interface IMapper
 {
