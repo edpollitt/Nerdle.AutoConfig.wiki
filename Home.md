@@ -10,7 +10,7 @@ via NuGet
 Install-Package Nerdle.AutoConfig
 ```
 
-##Simple usage
+## Simple usage
 
 Define an interface or class for your configuration settings.
 ```csharp
@@ -51,7 +51,7 @@ public void MappingTheExampleConfiguration()
 }
 ```
 
-##Mapping from attributes
+## Mapping from attributes
 
 AutoConfig can map from attributes (for simple types and strings), elements, or a mixture of both.
 
